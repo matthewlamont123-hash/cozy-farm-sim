@@ -909,10 +909,10 @@ function renderShop() {
     btn.className = "btn btn--primary btn--buy";
     btn.textContent = "Buy";
     btn.disabled = state.order < def.tierReq || !canAffordUpgrade(id);
-    btn.addEventListener("click", () => {
-      buyUpgrade(id);
-    });
-
+    btn.button.addEventListener("click", (e) => {
+      e.stopPropagation(); // 🚫 THIS is the fix
+      purchaseUpgrade(id);
+  });
     wrap.append(title, desc, meta, btn);
     (def.type === "basic" ? basic : adv).appendChild(wrap);
   }
