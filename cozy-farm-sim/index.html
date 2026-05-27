@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Toy Soil — Cozy Farm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="shell">
+      <header class="topbar card-layer">
+        <div class="brand">
+          <span class="brand-mark">🌱</span>
+          <div>
+            <strong>Toy Soil</strong>
+          </div>
+        </div>
+        <div class="economy">
+          <div class="coin-sticker" aria-live="polite">
+            <span class="sticker-shine"></span>
+            <span class="sticker-icon">🪙</span>
+            <span id="coins">120</span>
+          </div>
+          <button type="button" class="pill sack" id="btn-capacity" aria-live="polite" title="Open satchel">
+            <span class="pill-icon">🎒</span>
+            <span id="capacity">0 / 16</span>
+          </button>
+          <button type="button" class="pill ghost" id="btn-reset">↺ Reset</button>
+        </div>
+      </header>
+
+      <main class="stage card-layer">
+        <canvas id="game" tabindex="0" aria-label="Farm grid"></canvas>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <nav class="toy-dock card-layer" aria-label="Tools">
+          <button type="button" data-tool="hoe" class="toy-btn active">
+            <span class="icon-circle">🪓</span>
+            <span>Till</span>
+          </button>
+          <button type="button" data-tool="plant" class="toy-btn">
+            <span class="icon-circle">🌱</span>
+            <span>Plant</span>
+          </button>
+          <button type="button" data-tool="water" class="toy-btn">
+            <span class="icon-circle">💧</span>
+            <span>Water</span>
+          </button>
+          <button type="button" data-tool="harvest" class="toy-btn">
+            <span class="icon-circle">🧺</span>
+            <span>Harvest</span>
+          </button>
+          <span class="dock-divider"></span>
+          <button type="button" class="toy-btn wide" id="btn-shop">
+            <span class="icon-circle catalog">📖</span>
+            <span>Shop</span>
+          </button>
+          <button type="button" class="toy-btn wide" id="btn-upgrades">
+            <span class="icon-circle">⭐</span>
+            <span>Upgrades</span>
+          </button>
+          <button type="button" class="toy-btn wide ghost" id="btn-inventory">
+            <span class="icon-circle">🧺</span>
+            <span>Satchel</span>
+          </button>
+        </nav>
+      </main>
+    </div>
+
+    <div id="backdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+    <aside id="panel-shop" class="catalog-panel hidden" aria-hidden="true">
+      <div class="catalog-inner card-layer">
+        <div class="panel-head">
+          <h2>Shop</h2>
+          <button type="button" class="btn-close" data-close="shop">&times;</button>
+        </div>
+        <div id="shop-rows" class="catalog-grid"></div>
+      </div>
+    </aside>
+
+    <aside id="panel-upgrades" class="panel card-layer wide hidden" aria-hidden="true">
+      <div class="panel-head">
+        <h2>Upgrade grove</h2>
+        <button type="button" class="btn-close" data-close="upgrades">&times;</button>
+      </div>
+      <div id="upgrade-columns" class="upgrade-grid"></div>
+    </aside>
+
+    <aside id="panel-inventory" class="tray hidden" aria-hidden="true">
+      <div class="tray-handle"></div>
+      <div class="tray-inner card-layer">
+        <div class="panel-head">
+          <h2>Harvest satchel</h2>
+          <button type="button" class="btn-close" data-close="inventory">&times;</button>
+        </div>
+        <button type="button" class="primary big" id="btn-sell">Sell all</button>
+        <div id="inv-rows" class="rows"></div>
+      </div>
+    </aside>
+
+    <div id="plant-bar" class="plant-bar card-layer">
+      <label for="crop-select">Planting:</label>
+      <select id="crop-select"></select>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
